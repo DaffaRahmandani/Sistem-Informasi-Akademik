@@ -32,7 +32,7 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
+
         .modal-scroll::-webkit-scrollbar { width: 6px; }
         .modal-scroll::-webkit-scrollbar-track { background: transparent; }
         .modal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -85,7 +85,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-4">
-                
+
                 <button id="theme-toggle" class="p-2 text-gray-400 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 transition rounded-full hover:bg-gray-100 dark:hover:bg-darkBorder">
                     <i data-feather="moon" class="w-5 h-5 hidden dark:block"></i> <i data-feather="sun" class="w-5 h-5 block dark:hidden"></i> </button>
 
@@ -288,7 +288,7 @@
         // --- DARK MODE LOGIC ---
         const themeToggleBtn = document.getElementById('theme-toggle');
         const html = document.documentElement;
-        
+
         // Check local storage or system preference on load
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             html.classList.add('dark');
@@ -301,7 +301,7 @@
             themeToggleBtn.addEventListener('click', () => {
                 html.classList.toggle('dark');
                 localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-                
+
                 // Re-render charts to update colors
                 setTimeout(() => {
                     renderGenderChart();
@@ -323,38 +323,38 @@
         // --- CHART CONFIGURATION ---
         var totalLaki = {{ $totalLaki ?? 0 }};
         var totalPerempuan = {{ $totalPerempuan ?? 0 }};
-        
+
         var genderChart, fakultasChart, prodiChart;
 
         // 1. Gender Chart (Donut)
         function renderGenderChart() {
             const colors = getChartColors();
-            var optionsGender = { 
-                series: [totalLaki, totalPerempuan], 
-                chart: { type: 'donut', height: 300, fontFamily: 'sans-serif', background: 'transparent' }, 
-                labels: ['Pria', 'Wanita'], 
-                colors: ['#3b82f6', '#ec4899'], 
-                legend: { 
+            var optionsGender = {
+                series: [totalLaki, totalPerempuan],
+                chart: { type: 'donut', height: 300, fontFamily: 'sans-serif', background: 'transparent' },
+                labels: ['Pria', 'Wanita'],
+                colors: ['#3b82f6', '#ec4899'],
+                legend: {
                     position: 'bottom',
                     labels: { colors: colors.text }
-                }, 
+                },
                 stroke: { show: false },
-                dataLabels: { enabled: false }, 
-                plotOptions: { 
-                    pie: { 
-                        donut: { 
+                dataLabels: { enabled: false },
+                plotOptions: {
+                    pie: {
+                        donut: {
                             size: '65%',
                             labels: {
                                 show: true,
                                 name: { color: colors.text },
                                 value: { color: colors.text }
                             }
-                        } 
-                    } 
+                        }
+                    }
                 }
             };
             if(genderChart) genderChart.destroy();
-            genderChart = new ApexCharts(document.querySelector("#genderChart"), optionsGender); 
+            genderChart = new ApexCharts(document.querySelector("#genderChart"), optionsGender);
             genderChart.render();
         }
 
@@ -370,15 +370,15 @@
                 fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.1 } },
                 dataLabels: { enabled: false },
                 stroke: { curve: 'smooth', width: 3 },
-                xaxis: { 
-                    categories: fakultasLabels, 
+                xaxis: {
+                    categories: fakultasLabels,
                     labels: { style: { colors: colors.text, fontSize: '11px' } },
                     axisBorder: { show: false },
                     axisTicks: { show: false }
                 },
-                yaxis: { 
+                yaxis: {
                     show: true,
-                    labels: { style: { colors: colors.text } } 
+                    labels: { style: { colors: colors.text } }
                 },
                 grid: { borderColor: colors.grid, strokeDashArray: 4 },
                 theme: { mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
@@ -400,9 +400,9 @@
                 fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.6, opacityTo: 0.05 } },
                 dataLabels: { enabled: false },
                 stroke: { curve: 'smooth', width: 3 },
-                xaxis: { 
-                    categories: prodiLabels, 
-                    labels: { rotate: -45, trim: true, maxHeight: 100, style: { colors: colors.text, fontSize: '10px' } } 
+                xaxis: {
+                    categories: prodiLabels,
+                    labels: { rotate: -45, trim: true, maxHeight: 100, style: { colors: colors.text, fontSize: '10px' } }
                 },
                 yaxis: { labels: { style: { colors: colors.text } } },
                 grid: { borderColor: colors.grid },
@@ -452,7 +452,7 @@
             document.querySelectorAll('.content-section').forEach(c => c.classList.add('hidden'));
             const target = document.getElementById('content-' + menuName);
             if(target) target.classList.remove('hidden');
-            
+
             if(menuName === 'dashboard') {
                 setTimeout(() => {
                     // Trigger resize event instead of individual updates to handle layout changes
@@ -461,14 +461,14 @@
             }
             if(window.innerWidth < 768) sidebar.classList.add('-translate-x-full');
         }
-        
+
         // Initial switch based on URL
         document.addEventListener("DOMContentLoaded", function() {
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.has('page') || urlParams.has('search')) { 
-                switchMenu('pendaftar'); 
-            } else { 
-                switchMenu('dashboard'); 
+            if (urlParams.has('page') || urlParams.has('search')) {
+                switchMenu('pendaftar');
+            } else {
+                switchMenu('dashboard');
             }
         });
 
@@ -495,25 +495,25 @@
                 const options = { day: 'numeric', month: 'long', year: 'numeric' };
                 formattedDate = dateObj.toLocaleDateString('id-ID', options);
             }
-            
+
             // Gabungkan Tempat + Tanggal yang sudah diformat
             const ttl = (data.tempat_lahir || '-') + ', ' + formattedDate;
             document.getElementById('modal-ttl').textContent = ttl;
 
-            
+
             // 3. Handle Gambar & Dokumen
             const baseUrl = "{{ asset('storage') }}/";
-            
+
             handleImageSimple('img-pasfoto', 'placeholder-pasfoto', data.path_pas_foto, baseUrl);
             handleDocument('img-ijazah', 'placeholder-ijazah', 'link-ijazah', data.path_ijazah, baseUrl, 'file-text');
             handleDocument('img-ktp', 'placeholder-ktp', 'link-ktp', data.path_ktp, baseUrl, 'credit-card');
-            
+
             modal.classList.remove('hidden');
             feather.replace();
         }
         function closeDetailModal() { modal.classList.add('hidden'); }
         function setText(id, value) { document.getElementById(id).textContent = value ? value : '-'; }
-        
+
         function handleImageSimple(imgId, phId, path, baseUrl) {
             const img = document.getElementById(imgId);
             const ph = document.getElementById(phId);
@@ -531,15 +531,15 @@
             const imgEl = document.getElementById(imgId);
             const phEl = document.getElementById(phId);
             const linkEl = document.getElementById(linkId);
-            
+
             if (path) {
                 const fullUrl = baseUrl + path;
                 const fileExtension = path.split('.').pop().toLowerCase();
                 const isImage = ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(fileExtension);
-                
+
                 linkEl.href = fullUrl;
                 linkEl.classList.remove('hidden');
-                
+
                 if (isImage) {
                     imgEl.src = fullUrl;
                     imgEl.classList.remove('hidden');
